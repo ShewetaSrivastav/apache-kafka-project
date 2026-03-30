@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>Send Message to Kafka</h2>
+
+<form action="/kafka/send" method="post">
+    Message: <input type="text" name="message">
+    <button type="submit">Send</button>
+</form>
+
+<h3>Response:</h3>
+<p id="responseBox" th:text="${response}"></p>
+
+<script>
+    setInterval(() => {
+        fetch("/kafka/response")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("responseBox").innerText = data;
+            });
+    }, 2000); // har 2 second me check karega
+</script>
+
+</body>
+</html>
