@@ -12,7 +12,6 @@ public class ResponseConsumer {
     public void listen(String message) {
         System.out.println("Response: " + message);
 
-        // 👇 yahi missing tha
         setLatestMessage(message);
     }
 
